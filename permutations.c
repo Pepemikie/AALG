@@ -46,7 +46,17 @@
 int random_num(int inf, int sup)
 {
   int r;
+
+  if (inf < 0 || sup < 0 || sup < inf) {
+    return ERR;
+  }
+
   r = (rand() / (RAND_MAX + 1.)) * (sup - inf + 1) + inf;
+
+  if (r < inf || r > sup)
+  {
+    return ERR;
+  }
   return r;
 }
 
@@ -102,7 +112,7 @@ int *generate_permutation(int size)
 }
 
 /***************************************************/
-/* Function: generate_permutations Date: 19/11/2026 */
+/* Function: generate_permutations Date: 19/11/2026*/
 /* Authors: Ziqi y Josemi                          */
 /*                                                 */
 /* Function that generates n_perms random          */

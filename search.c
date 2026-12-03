@@ -163,8 +163,10 @@ int bin_search(int* table, int F, int L, int key, int* ppos) {
 int lin_search(int* table, int F, int L, int key, int* ppos) {
     int i, operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL)
+    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
         return ERR;
+    }
+
     for (i = F; i <= L; i++) {
         operations++;
         if (table[i] == key) {
@@ -179,8 +181,10 @@ int lin_search(int* table, int F, int L, int key, int* ppos) {
 int lin_auto_search(int* table, int F, int L, int key, int* ppos) {
     int i, aux, operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL)
+    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
         return ERR;
+    }
+    
     for (i = F; i <= L; i++) {
         operations++;
         if (table[i] == key) {
