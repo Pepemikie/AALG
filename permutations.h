@@ -6,7 +6,7 @@
   #define OK (!(ERR))
 #endif
 
-void swap(int *a, int *b);
+int random_num(int inf, int sup);
 int* generate_permutation(int size);
 int** generate_permutations(int n_perms, int size);
 
