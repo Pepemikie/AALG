@@ -52,14 +52,16 @@ short average_search_time(pfunc_search method,
     dicts[i] = init_dictionary(size, order);
     if (dicts[i] == NULL)
       goto cleanup;
-    if (massive_insertion_dictionary(dicts[i], perms[i], size) == ERR)
+    if (!perms[i] || massive_insertion_dictionary(dicts[i], perms[i], size) == ERR)
       goto cleanup;
   }
 
-  keys = malloc(n_keys * sizeof(*keys));
+  keys = calloc((size_t)n_keys, sizeof(*keys));
   if (keys == NULL)
     goto cleanup;
   generator(keys, n_keys, size);
+  for (j = 0; j < n_keys; j++)
+    if (keys[j] < 1 || keys[j] > size) goto cleanup;
 
   ini = clock();
   if (ini == (clock_t)-1)
@@ -83,12 +85,12 @@ short average_search_time(pfunc_search method,
   }
 
   fin = clock();
-  if (fin == (clock_t)-1)
+  if (fin == (clock_t)-1 || fin < ini)
     goto cleanup;
 
   ptime->size = size;
   ptime->n_elems = n_perms * n_keys;
-  ptime->time = ((double)(fin - ini) / CLOCKS_PER_SEC) / ptime->n_elems;
+  ptime->time = (((double)fin - (double)ini) / CLOCKS_PER_SEC) / ptime->n_elems;
   ptime->average_ob = total_ob / ptime->n_elems;
   ptime->min_ob = min_ob;
   ptime->max_ob = max_ob;
@@ -125,7 +127,8 @@ short generate_search_times(pfunc_search method,
 
   if (!method || !generator || !file || min_size <= 0 ||
       max_size < min_size || size_incr <= 0 || n_perms <= 0 ||
-      n_keys <= 0)
+      n_keys <= 0 || n_perms > INT_MAX / n_keys ||
+      (order != SORTED && order != NOT_SORTED))
     return ERR;
 
   n_sizes = (max_size - min_size) / size_incr + 1;

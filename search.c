@@ -5,7 +5,13 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <limits.h>
 #include "search.h"
+
+static int valid_dictionary(PDICT d) {
+    return d && d->table && d->size > 0 && d->n_data >= 0 &&
+           d->n_data <= d->size && (d->order == SORTED || d->order == NOT_SORTED);
+}
 
 /* Initializes a dictionary with the requested capacity and sorting policy. */
 PDICT init_dictionary(int size, char order) {
@@ -60,7 +66,7 @@ int insert_dictionary(PDICT dict, int key) {
     int i = 0;
     int operations = 0;
 
-    if ((dict == NULL) || (dict->n_data == dict->size)) {
+    if (!valid_dictionary(dict) || dict->n_data >= dict->size) {
         return ERR;
     }
 
@@ -82,11 +88,7 @@ int insert_dictionary(PDICT dict, int key) {
     dict->table[i] = key;
     dict->n_data++;
 
-    if (operations > 0) {
-        return operations;
-    }
-
-    return 1;
+    return operations;
 }
 
 /* Inserts an array of keys into the dictionary in sequence. */
@@ -95,13 +97,14 @@ int massive_insertion_dictionary(PDICT pdict, int* keys, int n_keys) {
     int operation = 0;
     int num_operations = 0;
 
-    if (pdict == NULL || keys == NULL || n_keys <= 0) {
+    if (!valid_dictionary(pdict) || keys == NULL || n_keys <= 0 ||
+        n_keys > pdict->size - pdict->n_data) {
         return ERR;
     }
 
     for (i = 0; i < n_keys; i++) {
         operation = insert_dictionary(pdict, keys[i]);
-        if (operation == ERR) {
+        if (operation < 0 || operation > INT_MAX - num_operations) {
             return ERR;
         }
         num_operations += operation;
@@ -113,25 +116,24 @@ int massive_insertion_dictionary(PDICT pdict, int* keys, int n_keys) {
 int search_dictionary(PDICT pdict, int key, int* ppos, pfunc_search method) {
     int operations = 0;
 
-    if (pdict == NULL || ppos == NULL || method == NULL) {
-        return ERR;
-    }
-
-    if (pdict->n_data == 0) {
-        *ppos = NOT_FOUND;
-        return 1;
-    }
-
+    if (!ppos) return ERR;
+    *ppos = NOT_FOUND;
+    if (!valid_dictionary(pdict) || !method ||
+        (method == bin_search && pdict->order != SORTED)) return ERR;
+    if (pdict->n_data == 0) return 0;
+    *ppos = ERR;
     operations = method(pdict->table, 0, pdict->n_data - 1, key, ppos);
-    if (operations == ERR) {
+    if (operations <= 0 || (*ppos != NOT_FOUND &&
+        (*ppos < 0 || *ppos >= pdict->n_data || pdict->table[*ppos] != key))) {
+        *ppos = NOT_FOUND;
         return ERR;
     }
-
-    if (operations > 0) {
-        return operations;
-    }
-
-    return 1;
+    /* Transposition may destroy the initial sorted order. */
+    if (method == lin_auto_search && pdict->order == SORTED &&
+        *ppos >= 0 && *ppos < pdict->n_data - 1 &&
+        pdict->table[*ppos] > pdict->table[*ppos + 1])
+        pdict->order = NOT_SORTED;
+    return operations;
 }
 
 /* Performs a binary search in a sorted table. */
@@ -139,12 +141,12 @@ int bin_search(int* table, int F, int L, int key, int* ppos) {
     int middle = 0;
     int operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
+    if (table == NULL || F < 0 || L < 0 || L < F || L == INT_MAX || ppos == NULL) {
         return ERR;
     }
 
     while (F <= L) {
-        middle = (F + L) / 2;
+        middle = F + (L - F) / 2;
         operations++;
         if (table[middle] == key) {
             *ppos = middle;
@@ -163,7 +165,7 @@ int bin_search(int* table, int F, int L, int key, int* ppos) {
 int lin_search(int* table, int F, int L, int key, int* ppos) {
     int i, operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
+    if (table == NULL || F < 0 || L < 0 || L < F || L == INT_MAX || ppos == NULL) {
         return ERR;
     }
 
@@ -181,7 +183,7 @@ int lin_search(int* table, int F, int L, int key, int* ppos) {
 int lin_auto_search(int* table, int F, int L, int key, int* ppos) {
     int i, aux, operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
+    if (table == NULL || F < 0 || L < 0 || L < F || L == INT_MAX || ppos == NULL) {
         return ERR;
     }
     
