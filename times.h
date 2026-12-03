@@ -15,7 +15,7 @@
 typedef struct {
     int size;           /* Dictionary size. */
     int n_elems;        /* Number of searches performed. */
-    double time;        /* Total elapsed search time in seconds. */
+    double time;        /* Average time per search, in seconds. */
     double average_ob;  /* Average basic-operation count per search. */
     int min_ob;         /* Minimum basic-operation count. */
     int max_ob;         /* Maximum basic-operation count. */
@@ -73,9 +73,10 @@ short average_search_time(pfunc_search method,
                           PTIME_AA ptime);
 
 /**
- * Writes measurement records as five whitespace-separated columns:
- * dictionary size, elapsed seconds, average operations, maximum operations,
- * and minimum operations.
+ * Writes measurement records, one line per dictionary size, as six
+ * whitespace-separated columns:
+ * size, n_elems, average time per search (seconds), average OB,
+ * minimum OB and maximum OB.
  *
  * @param file Output path.
  * @param times Array of measurement records.
