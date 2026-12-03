@@ -160,45 +160,40 @@ int bin_search(int* table, int F, int L, int key, int* ppos) {
     return operations;
 }
 
-/* Performs a linear search in a table interval. */
 int lin_search(int* table, int F, int L, int key, int* ppos) {
-    int i = 0;
-    int operations = 0;
+    int i, operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
+    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL)
         return ERR;
-    }
-    for (i = F; i < L; i++) {
-        operations ++;
+    for (i = F; i <= L; i++) {
+        operations++;
         if (table[i] == key) {
             *ppos = i;
             return operations;
         }
     }
     *ppos = NOT_FOUND;
-    return ERR;
+    return operations;
 }
 
-/* Performs a linear search that moves a found key one position closer to the front. */
 int lin_auto_search(int* table, int F, int L, int key, int* ppos) {
-    int i = 0;
-    int closer = 0;
-    int operations = 0;
+    int i, aux, operations = 0;
 
-    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL) {
+    if (table == NULL || F < 0 || L < 0 || L < F || ppos == NULL)
         return ERR;
-    }
-
-    for (i = F; i < L; i++) {
-        operations ++;
+    for (i = F; i <= L; i++) {
+        operations++;
         if (table[i] == key) {
-            closer = table[i];
-            table[i] = table[i - 1];
-            table[i-1] = closer;
-            *ppos = (i-1);
+            if (i > F) {
+                aux = table[i];
+                table[i] = table[i - 1];
+                table[i - 1] = aux;
+                i--;
+            }
+            *ppos = i;
             return operations;
         }
     }
     *ppos = NOT_FOUND;
-    return ERR;
+    return operations;
 }
