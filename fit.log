@@ -1,0 +1,370 @@
+
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/uniform_sorted_linear.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_lin(x)
+	f_lin(x)  = a_lin * x + b_lin
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_lin         b_lin        
+   0 3.8499765216e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+   7 5.9206181818e-03  -1.60e-01  4.39e-04    1.461091e-04  -1.399999e-03
+
+After 7 iterations the fit converged.
+final sum of squares of residuals : 0.00592062
+rel. change during last iteration : -1.60441e-06
+
+degrees of freedom    (FIT_NDF)                        : 8
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0272044
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.000740077
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+a_lin           = 0.000146109      +/- 2.995e-06    (2.05%)
+b_lin           = -0.0014          +/- 0.01858      (1327%)
+
+correlation matrix of the fit parameters:
+                a_lin  b_lin  
+a_lin           1.000 
+b_lin          -0.886  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/uniform_sorted_binary.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_log(x)
+	f_log(x)  = a_log * (log(x)/log(2)) + b_log
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_log         b_log        
+   0 2.5230096180e+04   0.00e+00  8.65e+00    1.000000e+00   1.000000e+00
+   5 7.7829423083e+02  -6.90e-03  8.65e-05    2.724557e+01  -2.758945e+02
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 778.294
+rel. change during last iteration : -6.90431e-08
+
+degrees of freedom    (FIT_NDF)                        : 8
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 9.86341
+variance of residuals (reduced chisquare) = WSSR/ndf   : 97.2868
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+a_log           = 27.2456          +/- 3.109        (11.41%)
+b_log           = -275.895         +/- 37.89        (13.73%)
+
+correlation matrix of the fit parameters:
+                a_log  b_log  
+a_log           1.000 
+b_log          -0.997  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/uniform_sorted_auto.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_auto(x)
+	f_auto(x) = a_auto * x + b_auto
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_auto        b_auto       
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/uniform_unsorted_linear.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_lin(x)
+	f_lin(x)  = a_lin * x + b_lin
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_lin         b_lin        
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/uniform_unsorted_auto.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_auto(x)
+	f_auto(x) = a_auto * x + b_auto
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_auto        b_auto       
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/potential_sorted_linear.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_lin(x)
+	f_lin(x)  = a_lin * x + b_lin
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_lin         b_lin        
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/potential_sorted_binary.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_log(x)
+	f_log(x)  = a_log * (log(x)/log(2)) + b_log
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_log         b_log        
+   0 2.5230096180e+04   0.00e+00  8.65e+00    1.000000e+00   1.000000e+00
+   5 7.7829423083e+02  -6.90e-03  8.65e-05    2.724557e+01  -2.758945e+02
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 778.294
+rel. change during last iteration : -6.90431e-08
+
+degrees of freedom    (FIT_NDF)                        : 8
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 9.86341
+variance of residuals (reduced chisquare) = WSSR/ndf   : 97.2868
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+a_log           = 27.2456          +/- 3.109        (11.41%)
+b_log           = -275.895         +/- 37.89        (13.73%)
+
+correlation matrix of the fit parameters:
+                a_log  b_log  
+a_log           1.000 
+b_log          -0.997  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/potential_sorted_auto.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_sqrt(x)
+	f_sqrt(x) = a_sqrt * sqrt(x) + b_sqrt
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_sqrt        b_sqrt       
+   0 3.5971265329e+03   0.00e+00  5.24e+01    1.000000e+00   1.000000e+00
+   5 1.7750146652e+02  -5.13e-01  5.24e-04    1.336743e+00  -3.997682e+01
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 177.501
+rel. change during last iteration : -5.13433e-06
+
+degrees of freedom    (FIT_NDF)                        : 8
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 4.71038
+variance of residuals (reduced chisquare) = WSSR/ndf   : 22.1877
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+a_sqrt          = 1.33674          +/- 0.07008      (5.243%)
+b_sqrt          = -39.9768         +/- 5.197        (13%)
+
+correlation matrix of the fit parameters:
+                a_sqrt b_sqrt 
+a_sqrt          1.000 
+b_sqrt         -0.958  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/potential_unsorted_linear.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_lin(x)
+	f_lin(x)  = a_lin * x + b_lin
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_lin         b_lin        
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/potential_unsorted_auto.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_sqrt(x)
+	f_sqrt(x) = a_sqrt * sqrt(x) + b_sqrt
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_sqrt        b_sqrt       
+   0 3.5971265329e+03   0.00e+00  5.24e+01    1.000000e+00   1.000000e+00
+   5 1.7750146652e+02  -5.13e-01  5.24e-04    1.336743e+00  -3.997682e+01
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 177.501
+rel. change during last iteration : -5.13433e-06
+
+degrees of freedom    (FIT_NDF)                        : 8
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 4.71038
+variance of residuals (reduced chisquare) = WSSR/ndf   : 22.1877
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+a_sqrt          = 1.33674          +/- 0.07008      (5.243%)
+b_sqrt          = -39.9768         +/- 5.197        (13%)
+
+correlation matrix of the fit parameters:
+                a_sqrt b_sqrt 
+a_sqrt          1.000 
+b_sqrt         -0.958  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 18:21:06 2026
+
+
+FIT:    data read from "results/gaussian_sorted_linear.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_lin(x)
+	f_lin(x)  = a_lin * x + b_lin
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_lin         b_lin        
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:07 2026
+
+
+FIT:    data read from "results/gaussian_sorted_binary.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_log(x)
+	f_log(x)  = a_log * (log(x)/log(2)) + b_log
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_log         b_log        
+   0 2.5230096180e+04   0.00e+00  8.65e+00    1.000000e+00   1.000000e+00
+   5 7.7829423083e+02  -6.90e-03  8.65e-05    2.724557e+01  -2.758945e+02
+
+After 5 iterations the fit converged.
+final sum of squares of residuals : 778.294
+rel. change during last iteration : -6.90431e-08
+
+degrees of freedom    (FIT_NDF)                        : 8
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 9.86341
+variance of residuals (reduced chisquare) = WSSR/ndf   : 97.2868
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+a_log           = 27.2456          +/- 3.109        (11.41%)
+b_log           = -275.895         +/- 37.89        (13.73%)
+
+correlation matrix of the fit parameters:
+                a_log  b_log  
+a_log           1.000 
+b_log          -0.997  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 18:21:07 2026
+
+
+FIT:    data read from "results/gaussian_sorted_auto.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_auto(x)
+	f_auto(x) = a_auto * x + b_auto
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_auto        b_auto       
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:07 2026
+
+
+FIT:    data read from "results/gaussian_unsorted_linear.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_lin(x)
+	f_lin(x)  = a_lin * x + b_lin
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_lin         b_lin        
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR
+
+*******************************************************************************
+Thu Dec  3 18:21:07 2026
+
+
+FIT:    data read from "results/gaussian_unsorted_auto.dat" using 1:(column(COL)*SC)
+        format = x:z
+        #datapoints = 10
+        residuals are weighted equally (unit weight)
+
+function used for fitting: f_auto(x)
+	f_auto(x) = a_auto * x + b_auto
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   a_auto        b_auto       
+   0 3.7744741000e+08   0.00e+00  4.39e+03    1.000000e+00   1.000000e+00
+BREAK: Singular matrix in Invert_RtR

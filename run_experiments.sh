@@ -1,40 +1,39 @@
 #!/usr/bin/env bash
-set -euo pipefail
+# Lanza las 15 combinaciones de la practica.
+#   ./run_experiments.sh              -> parametros del enunciado, de uno en uno
+#   MAX_JOBS=2 ./run_experiments.sh   -> en paralelo (afecta a los TIEMPOS)
+# Para medir tiempos para la memoria, usa MAX_JOBS=1 (valor por defecto).
+set -uo pipefail
 
 BIN="./exercise3"
-OUT_DIR="results"
+OUT_DIR="${OUT_DIR:-results}"
 mkdir -p "$OUT_DIR"
 
-MIN_SIZE=1000
-MAX_SIZE=10000
-SIZE_INCR=1000
-N_PERMS=100
-N_KEYS=10000
-
-# Ajusta MAX_JOBS al número de núcleos físicos (ej. 4 u 8) para no falsear clock()
-MAX_JOBS=4
+MIN_SIZE="${MIN_SIZE:-1000}"
+MAX_SIZE="${MAX_SIZE:-10000}"
+SIZE_INCR="${SIZE_INCR:-1000}"
+N_PERMS="${N_PERMS:-100}"
+N_KEYS="${N_KEYS:-10000}"
+MAX_JOBS="${MAX_JOBS:-1}"
 
 GENERATORS=("uniform" "potential" "gaussian")
 ORDERS=("sorted" "unsorted")
 
 run_case() {
-    local gen="$1"
-    local ord="$2"
-    local met="$3"
+    local gen="$1" ord="$2" met="$3"
     local outfile="${OUT_DIR}/${gen}_${ord}_${met}.dat"
 
     echo "[INICIO] gen=${gen} | order=${ord} | method=${met}"
-    "$BIN" \
-        --min-size "$MIN_SIZE" \
-        --max-size "$MAX_SIZE" \
-        --size_incr "$SIZE_INCR" \
-        --n_perms "$N_PERMS" \
-        --n_keys "$N_KEYS" \
-        --generator "$gen" \
-        --order "$ord" \
-        --method "$met" \
-        --output "$outfile"
-    echo "[FIN]    -> $outfile"
+    if "$BIN" --min-size "$MIN_SIZE" --max-size "$MAX_SIZE" \
+              --size_incr "$SIZE_INCR" --n_perms "$N_PERMS" \
+              --n_keys "$N_KEYS" --generator "$gen" \
+              --order "$ord" --method "$met" --output "$outfile" >/dev/null
+    then
+        echo "[FIN]    -> $outfile"
+    else
+        echo "[ERROR]  gen=${gen} order=${ord} method=${met}" >&2
+        return 1
+    fi
 }
 
 job_count=0
@@ -48,14 +47,14 @@ for gen in "${GENERATORS[@]}"; do
 
         for met in "${methods[@]}"; do
             run_case "$gen" "$ord" "$met" &
-            ((job_count++))
+            job_count=$((job_count + 1))
             if (( job_count >= MAX_JOBS )); then
-                wait -n
-                ((job_count--))
+                wait
+                job_count=0
             fi
         done
     done
 done
 
 wait
-echo "Todas las 15 ejecuciones han terminado en ${OUT_DIR}/"
+echo "Terminadas las 15 ejecuciones. Resultados en ${OUT_DIR}/"
