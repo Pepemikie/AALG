@@ -17,7 +17,7 @@
 #define SORTED 1
 #define NOT_SORTED 0
 
-typedef struct
+typedef struct dictionary
 {
     int size;
     int n_data;

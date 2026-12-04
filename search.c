@@ -123,12 +123,11 @@ int search_dictionary(PDICT pdict, int key, int* ppos, pfunc_search method) {
 
     if (pdict->n_data == 0) {
         *ppos = NOT_FOUND;
-        return 1;
+        return 0;
     }
 
     operations = method(pdict->table, 0, pdict->n_data - 1, key, ppos);
-    if (operations <= 0 || (*ppos != NOT_FOUND && (*ppos < 0 || *ppos >= pdict->n_data || pdict->table[*ppos] != key))) {
-        *ppos = NOT_FOUND;
+    if (operations < 0 || (*ppos != NOT_FOUND && (*ppos < 0 || *ppos >= pdict->n_data || pdict->table[*ppos] != key))) {        *ppos = NOT_FOUND;
         return ERR;
     }
 

@@ -7,7 +7,7 @@ set -uo pipefail
 
 BIN="./exercise3"
 OUT_DIR="${OUT_DIR:-results}"
-mkdir -p "$OUT_DIR"
+mkdir -p "$OUT_DIR" || exit 1
 
 MIN_SIZE="${MIN_SIZE:-1000}"
 MAX_SIZE="${MAX_SIZE:-10000}"
@@ -36,6 +36,19 @@ run_case() {
     fi
 }
 
+pids=()
+
+wait_batch() {
+    local pid status=0
+
+    for pid in "${pids[@]}"; do
+        wait "$pid" || status=1
+    done
+
+    pids=()
+    return "$status"
+}
+
 job_count=0
 for gen in "${GENERATORS[@]}"; do
     for ord in "${ORDERS[@]}"; do
@@ -47,14 +60,16 @@ for gen in "${GENERATORS[@]}"; do
 
         for met in "${methods[@]}"; do
             run_case "$gen" "$ord" "$met" &
+            pids+=("$!")
             job_count=$((job_count + 1))
+
             if (( job_count >= MAX_JOBS )); then
-                wait
+                wait_batch || exit 1
                 job_count=0
             fi
         done
     done
 done
 
-wait
+wait_batch || exit 1
 echo "Terminadas las 15 ejecuciones. Resultados en ${OUT_DIR}/"
